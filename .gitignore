@@ -15,3 +15,6 @@ android/local.properties
 *.p12
 *.pfx
 *signing*.json
+
+# PortMaster packages (ports/portmaster/build.sh)
+dist/

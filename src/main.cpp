@@ -344,9 +344,16 @@ int run(const Options &opt) {
     } cursorGuard;
     GlesRenderer renderer(window, s.assets);
     renderer.frameQueue(1);
-    if (!SDL_GL_SetSwapInterval(0))
+    if (!SDL_GL_SetSwapInterval(0)) {
+#ifdef GRPP_HANDHELD
+        // Some handheld display drivers only flip on vblank. The fixed-cadence
+        // simulation still holds; only input-to-display latency grows.
+        SDL_Log("Nonblocking swap unavailable (%s); presenting with vsync", SDL_GetError());
+#else
         throw std::runtime_error("Native input clock requires nonblocking swap: " +
                                  std::string(SDL_GetError()));
+#endif
+    }
     std::unique_ptr<Audio> audio;
     if (opt.audio)
         audio = std::make_unique<Audio>(opt.assets, s.assets.arse());

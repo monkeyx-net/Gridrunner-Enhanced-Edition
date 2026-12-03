@@ -6,7 +6,8 @@
 
 namespace grpp {
 enum class DisplayMode { Windowed, Borderless, Fullscreen };
-#ifdef __ANDROID__
+#if defined(__ANDROID__) || defined(GRPP_HANDHELD)
+// Mobile and handheld builds always run borderless fullscreen.
 inline constexpr bool DisplaySelectionAvailable = false;
 #else
 inline constexpr bool DisplaySelectionAvailable = true;
